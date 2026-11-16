@@ -1,0 +1,10 @@
+[package]
+name = "SigmaOS-serenityos-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "SigmaOS serenityos-kernel component"
+
+[lib]
+name = "serenityos_kernel"
+path = "src/lib.rs"
