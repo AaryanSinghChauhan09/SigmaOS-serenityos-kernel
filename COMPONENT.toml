@@ -3,7 +3,7 @@ name = "SigmaOS-serenityos-kernel"
 tier = 2
 stability = "scaffold"
 language = "rust"
-description = "serenityos-kernel component"
+description = "SerenityOS kernel compatibility layer for SigmaOS with kernel abstractions and system calls"
 upstream = []
 
 [contract]
