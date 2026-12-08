@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-serenityos-kernel — CLI over the persistent kernel store.
 //!
 //! Commands:
