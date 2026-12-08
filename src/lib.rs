@@ -47,7 +47,16 @@ pub fn parse_syscalls(text: &str) -> BTreeMap<String, i64> {
         let l = line.trim();
         if let Some(rest) = l.strip_prefix("#define __NR_") {
             if let Some((name, num)) = rest.split_once(' ') {
-                if let Ok(n) = num.trim().parse::<i64>() {
+                let n = num.trim().parse::<i64>().ok().or_else(|| {
+                    // x32 ABI: (__X32_SYSCALL_BIT + N) — take N
+                    num.rsplit('+')
+                        .next()?
+                        .trim_end_matches(')')
+                        .trim()
+                        .parse()
+                        .ok()
+                });
+                if let Some(n) = n {
                     m.insert(name.trim().to_string(), n);
                 }
             }
