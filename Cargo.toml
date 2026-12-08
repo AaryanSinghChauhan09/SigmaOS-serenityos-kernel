@@ -8,3 +8,7 @@ description = "SigmaOS serenityos-kernel component"
 [lib]
 name = "serenityos_kernel"
 path = "src/lib.rs"
+
+[[bin]]
+name = "SigmaOS-serenityos-kernel"
+path = "src/main.rs"
