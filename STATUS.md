@@ -11,10 +11,10 @@
 - **Test Evidence:** Compiles and passes AAA unit tests
 - **Next Milestone:** Hardware and runtime integration
 - **Primary Language & Build:** `Rust` (`Cargo.toml`)
-- **Codebase Footprint:** 4 source file(s), 454 non-empty LOC, 1 dedicated test file(s), Unit/Inline Tests: Yes
-- **Rust Safety Guard:** Yes (`#![forbid(unsafe_code)]` present)
+- **Codebase Footprint:** 4 source file(s), 585 non-empty LOC, 1 dedicated test file(s), Unit/Inline Tests: Yes
+- **Rust Safety Guard:** Missing `#![forbid(unsafe_code)]`
 - **CI Workflows:** `ci.yml`, `component-ci.yml`, `test.yml`
-- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-serenityos-kernel.git` · Last Commit: `8393994 (2026-12-08) chore: forbid unsafe_code at crate roots` · Dirty Paths: 0
+- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-serenityos-kernel.git` · Last Commit: `2fca5bc (2026-12-08) Parse x32 (__X32_SYSCALL_BIT + N) syscall numbers` · Dirty Paths: 2
 
 ## 2. Connection Status (SigmaOS Fleet Interconnectivity)
 
@@ -49,3 +49,17 @@ Architectural and reliability patterns inspired by mature open-source components
 - Never panic or unwrap on hardware/firmware/ACPI/PCI probe inputs; return explicit typed errors and degrade gracefully.
 - Keep `#![forbid(unsafe_code)]` wherever possible; if hardware MMIO/FFI is ever required in isolated crates, document safety invariants.
 - Include deterministic failure-path tests simulating power loss, corrupted slot headers, and automatic rollback.
+
+## 4. Future Development Plan (Open-Source Inspired Roadmap)
+
+### 4.1 Immediate Actions (Stabilize & Verify)
+
+- [ ] Add `#![forbid(unsafe_code)]` to the crate root and verify `cargo clippy -- -D warnings` passes.
+- [ ] Replace `$comp` template placeholders in `wiki/` and sync to the SigmaOS GitHub Wiki.
+- [ ] Deliver declared next milestone: Hardware and runtime integration.
+
+### 4.2 Architecture & Feature Roadmap (Bootloader, Kernel & Hardware Abstraction)
+
+1. Harden atomic boot-slot/state persistence with fsync barriers, checksummed headers, and deterministic rollback counters (RAUC/systemd-boot pattern).
+2. Add QEMU/OVMF hardware-in-the-loop and fault-injection tests covering corrupted metadata and partial-write recovery.
+3. Integrate cleanly with `SigmaOS-system` and `SigmaOS-ISO` boot profiles for end-to-end verified boot.
