@@ -1,6 +1,6 @@
 ---
 name: sigmaos-serenityos-kernel-maintenance
-description: Maintain SigmaOS-serenityos-kernel (system): SerenityOS kernel compatibility layer for SigmaOS with kernel abstractions and system calls
+description: "Maintain SigmaOS-serenityos-kernel (system): SerenityOS kernel compatibility layer for SigmaOS with kernel abstractions and system calls"
 ---
 
 # SigmaOS-serenityos-kernel Maintenance & Parity Skill
