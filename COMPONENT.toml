@@ -7,7 +7,7 @@ description = "SerenityOS kernel compatibility layer for SigmaOS with kernel abs
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["SigmaOS-serenityos-kernel", "sigmaos-serenityos-kernel"]
 depends_on = []
 
 [maturity]
