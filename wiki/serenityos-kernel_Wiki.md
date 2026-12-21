@@ -4,7 +4,7 @@ SerenityOS kernel compatibility layer for SigmaOS with kernel abstractions and s
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `SigmaOS-serenityos-kernel`, `sigmaos-serenityos-kernel`
 - **Maturity:** Implemented
 - **Language:** rust
 
