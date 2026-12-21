@@ -4,7 +4,7 @@ SerenityOS kernel compatibility layer for SigmaOS with kernel abstractions and s
 
 ## Overview
 
-`SigmaOS-serenityos-kernel` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-serenityos-kernel` — SerenityOS kernel compatibility layer for SigmaOS with kernel abstractions and system calls. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
